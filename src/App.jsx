@@ -9,6 +9,7 @@ export default function App() {
   const [user, setUser] = useState(null);
   const [session, setSession] = useState(null);
   const [authError, setAuthError] = useState(null);
+  const [demoLoading, setDemoLoading] = useState(false);
   const [uiScale, setUiScale] = useState(1);
 
   // Render's free tier sleeps the backend when idle. We ping it on load and
@@ -302,6 +303,27 @@ export default function App() {
     }
   };
 
+  // Demo login: signs in a throwaway Supabase email/password user so visitors
+  // can try the app without a Google account. Never use a real account here:
+  // VITE_ variables are baked into the public JS bundle.
+  const DEMO_EMAIL = import.meta.env.VITE_DEMO_EMAIL;
+  const DEMO_PASSWORD = import.meta.env.VITE_DEMO_PASSWORD;
+
+  const handleDemoLogin = async () => {
+    setAuthError(null);
+    setDemoLoading(true);
+    const { error } = await supabase.auth.signInWithPassword({
+      email: DEMO_EMAIL,
+      password: DEMO_PASSWORD,
+    });
+    if (error) {
+      console.error('Demo login error:', error);
+      setAuthError(error.message);
+    }
+    setDemoLoading(false);
+    // On success, onAuthStateChange picks up the session and routes as usual.
+  };
+
   const handleSignOut = async () => {
     await supabase.auth.signOut();
     resetAuthState();
@@ -557,7 +579,7 @@ export default function App() {
                   Continue with Google
                 </button>
 
-                 {DEMO_EMAIL && DEMO_PASSWORD && (
+                {DEMO_EMAIL && DEMO_PASSWORD && (
                   <button
                     onClick={handleDemoLogin}
                     disabled={demoLoading}
@@ -570,7 +592,6 @@ export default function App() {
             </div>
           </div>
         )}
-              
 
         {/* STEP 2: NEW USER ONBOARDING */}
         {isAuthenticated && currentView === 'onboarding' && (
@@ -817,7 +838,7 @@ export default function App() {
                 required
                 value={rawFoodDescription}
                 onChange={(e) => setRawFoodDescription(e.target.value)}
-                placeholder="e.g., 2 idlis with sambar"
+                placeholder="e.g., french toast and 1 baked sweet potato"
                 className="flex-1 min-w-0 py-2 px-3 bg-gray-50 border border-gray-200 rounded-2xl text-xs focus:outline-none focus:ring-2 focus:ring-[#FF8A65]"
               />
 
