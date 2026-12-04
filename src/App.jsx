@@ -556,10 +556,21 @@ export default function App() {
                   </svg>
                   Continue with Google
                 </button>
+
+                 {DEMO_EMAIL && DEMO_PASSWORD && (
+                  <button
+                    onClick={handleDemoLogin}
+                    disabled={demoLoading}
+                    className="w-full py-3.5 bg-[#FFE5D4] text-[#2D2745] font-bold rounded-2xl hover:bg-[#ffd9c0] transition flex items-center justify-center gap-3 text-sm disabled:opacity-60"
+                  >
+                    <span>🍑</span> {demoLoading ? 'Opening demo...' : 'Try the demo'}
+                  </button>
+                )}
               </div>
             </div>
           </div>
         )}
+              
 
         {/* STEP 2: NEW USER ONBOARDING */}
         {isAuthenticated && currentView === 'onboarding' && (
