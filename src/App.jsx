@@ -11,6 +11,12 @@ export default function App() {
   const [authError, setAuthError] = useState(null);
   const [uiScale, setUiScale] = useState(1);
 
+  // Render's free tier sleeps the backend when idle. We ping it on load and
+  // show a progress bar until it answers (or until we give up waiting).
+  const [backendReady, setBackendReady] = useState(false);
+  const [wakeProgress, setWakeProgress] = useState(5);
+  const [waitedLong, setWaitedLong] = useState(false);
+
   // Remembers which user we've already routed, so repeat auth events
   // (TOKEN_REFRESHED, tab refocus SIGNED_IN, etc.) don't reset the current view.
   const routedUserIdRef = useRef(null);
@@ -55,6 +61,48 @@ export default function App() {
     updateScale();
     window.addEventListener('resize', updateScale);
     return () => window.removeEventListener('resize', updateScale);
+  }, []);
+
+  // Wake the Render backend: ping until it answers, easing a fake progress bar
+  // toward 90%. Never blocks forever: after MAX_WAIT_MS we let the user in anyway.
+  useEffect(() => {
+    let cancelled = false;
+    const MAX_WAIT_MS = 90000;
+    const startedAt = Date.now();
+
+    const progressTimer = setInterval(() => {
+      setWakeProgress((p) => (p < 90 ? p + (90 - p) * 0.06 : p));
+      if (Date.now() - startedAt > 4000) setWaitedLong(true);
+    }, 500);
+
+    const wake = async () => {
+      while (!cancelled && Date.now() - startedAt < MAX_WAIT_MS) {
+        try {
+          const res = await fetch(`${API_BASE_URL}/api/public/health`, { cache: 'no-store' });
+          if (res.ok) {
+            // Spring is up; also wait for the Python AI worker to wake.
+            const data = await res.json();
+            if (data.ai === 'up') break;
+          } else if (![502, 503, 504].includes(res.status)) {
+            // 502/503/504 = Render proxy while Spring boots. Anything else
+            // means Spring answered but the endpoint is missing/misconfigured: don't block.
+            break;
+          }
+        } catch {
+          // Network/CORS error while booting: keep waiting
+        }
+        await new Promise((r) => setTimeout(r, 2000));
+      }
+      if (cancelled) return;
+      setWakeProgress(100);
+      setTimeout(() => !cancelled && setBackendReady(true), 300);
+    };
+    wake();
+
+    return () => {
+      cancelled = true;
+      clearInterval(progressTimer);
+    };
   }, []);
 
   const resetAuthState = () => {
@@ -392,13 +440,26 @@ export default function App() {
   const proteinPercentage = Math.min(Math.round((totalProtein / (targetProtein || 1)) * 100), 100);
   const fiberPercentage = Math.min(Math.round((totalFiber / (targetFiber || 1)) * 100), 100);
 
-  if (authLoading) {
+  if (authLoading || !backendReady) {
     return (
-      <div className="min-h-dvh bg-[#FFF6ED] text-[#2D2745] flex flex-col items-center justify-center">
+      <div className="min-h-dvh bg-[#FFF6ED] text-[#2D2745] flex flex-col items-center justify-center px-6">
         <div className="w-16 h-16 bg-[#FFE5D4] rounded-full flex items-center justify-center text-2xl animate-bounce mb-3">
           🍑
         </div>
         <p className="text-sm font-bold text-gray-500">Waking up Mochi...</p>
+
+        <div className="w-full max-w-xs h-2.5 bg-[#FFE5D4] rounded-full overflow-hidden mt-4">
+          <div
+            className="h-full bg-[#2D2745] rounded-full transition-all duration-500 ease-out"
+            style={{ width: `${wakeProgress}%` }}
+          />
+        </div>
+
+        {waitedLong && !backendReady && (
+          <p className="text-[11px] text-gray-400 mt-3 text-center max-w-xs">
+            The server naps when idle, so the first load can take up to a minute.
+          </p>
+        )}
       </div>
     );
   }
@@ -473,7 +534,7 @@ export default function App() {
               </div>
               <h2 className="text-2xl font-black text-[#2D2745]">Welcome to balancedDietor</h2>
               <p className="text-sm text-gray-500 mt-2 mb-6">
-                Create your account or sign in with your preferred OAuth option to start tracking with Mochi.
+                Sign in with Google to start tracking with Mochi.
               </p>
 
               {authError && (
@@ -494,13 +555,6 @@ export default function App() {
                     <path fill="currentColor" d="M12.18 5.91c1.62 0 3.07.56 4.21 1.64l3.15-3.15C17.64 2.64 15.15 1.5 12.18 1.5 7.82 1.5 4.01 3.98 2.2 7.41l3.61 2.59c.9-2.69 3.41-4.09 6.37-4.09z" />
                   </svg>
                   Continue with Google
-                </button>
-
-                <button
-                  onClick={() => handleLogin('apple')}
-                  className="w-full py-3.5 bg-gray-100 text-[#2D2745] font-bold rounded-2xl hover:bg-gray-200 transition flex items-center justify-center gap-3 text-sm"
-                >
-                  <span>🍎</span> Continue with Apple ID
                 </button>
               </div>
             </div>
