@@ -466,7 +466,7 @@ export default function App() {
     return (
       <div className="min-h-dvh bg-[#FFF6ED] text-[#2D2745] flex flex-col items-center justify-center px-6">
         <div className="w-16 h-16 bg-[#FFE5D4] rounded-full flex items-center justify-center text-2xl animate-bounce mb-3">
-          🍑
+          🔥
         </div>
         <p className="text-sm font-bold text-gray-500">Waking up Mochi...</p>
 
@@ -552,7 +552,7 @@ export default function App() {
           <div className="mt-4">
             <div className="bg-white rounded-[32px] p-6 sm:p-8 shadow-sm flex flex-col items-center text-center">
               <div className="w-20 h-20 bg-[#FFE5D4] rounded-full flex items-center justify-center text-3xl mb-4 shadow-inner">
-                🍑
+                🔥
               </div>
               <h2 className="text-2xl font-black text-[#2D2745]">Welcome to balancedDietor</h2>
               <p className="text-sm text-gray-500 mt-2 mb-6">
@@ -585,7 +585,7 @@ export default function App() {
                     disabled={demoLoading}
                     className="w-full py-3.5 bg-[#FFE5D4] text-[#2D2745] font-bold rounded-2xl hover:bg-[#ffd9c0] transition flex items-center justify-center gap-3 text-sm disabled:opacity-60"
                   >
-                    <span>🍑</span> {demoLoading ? 'Opening demo...' : 'Try the demo'}
+                    <span>{demoLoading ? '🔥' : '🥗'}</span> {demoLoading ? 'Opening demo...' : 'Try the demo'}
                   </button>
                 )}
               </div>
@@ -599,7 +599,7 @@ export default function App() {
             <div className="bg-white rounded-[32px] p-5 sm:p-6 shadow-sm">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-12 h-12 bg-[#FFE5D4] rounded-full flex items-center justify-center text-2xl shadow-inner">
-                  🍑
+                  🔥
                 </div>
                 <div>
                   <h2 className="text-lg font-black">Let’s personalize Mochi</h2>
@@ -884,7 +884,7 @@ export default function App() {
           <div className="mt-3">
             <div className="bg-white rounded-[32px] p-6 shadow-sm flex flex-col items-center text-center">
               <div className="w-16 h-16 bg-[#FFE5D4] rounded-full flex items-center justify-center text-2xl mb-3 shadow-inner">
-                🍑
+                🔥
               </div>
               <h2 className="text-xl font-black text-[#2D2745]">
                 {user?.user_metadata?.full_name || 'Preslyn'}
