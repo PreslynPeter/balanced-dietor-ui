@@ -574,7 +574,7 @@ export default function App() {
               </div>
               <h2 className="text-2xl font-black text-[#2D2745]">Welcome to balancedDietor</h2>
               <p className="text-sm text-gray-500 mt-2 mb-6">
-                Sign in with Google to start tracking with Mochi.
+                Sign in with Google to start tracking with Zestlyn.
               </p>
 
               {authError && (
@@ -620,7 +620,7 @@ export default function App() {
                   🔥
                 </div>
                 <div>
-                  <h2 className="text-lg font-black">Let’s personalize Mochi</h2>
+                  <h2 className="text-lg font-black">Let’s personalize Zestlyn</h2>
                   <p className="text-xs text-gray-500">
                     Your Spring Boot service will calculate your BMI and daily targets.
                   </p>
@@ -740,22 +740,22 @@ export default function App() {
                   disabled={savingProfile}
                   className="w-full py-3 bg-[#2D2745] text-white font-bold rounded-2xl shadow-md hover:bg-[#3d345e] transition text-sm mt-2"
                 >
-                  {savingProfile ? 'Calculating via Spring Boot...' : 'Save & Open Mochi Dashboard →'}
+                  {savingProfile ? 'Calculating via Spring Boot...' : 'Save & Open Zestlyn Dashboard →'}
                 </button>
               </form>
             </div>
           </div>
         )}
 
-        {/* STEP 3: AUTO-FITTING MOCHI DASHBOARD */}
+        {/* STEP 3: AUTO-FITTING ZESTLYN DASHBOARD */}
         {isAuthenticated && currentView === 'dashboard' && (
           <div className="mt-2.5 space-y-2.5">
-            {/* Mochi Card + Protein & Fiber Progress Bars */}
+            {/* Zestlyn Card + Protein & Fiber Progress Bars */}
             <div className="bg-white rounded-3xl px-4 py-3 shadow-sm">
               <div className="flex items-center justify-center gap-3">
                 <img
                   src="/zestlyn_bowl_mascot.png"
-                  alt="Mochi, a smiling food scale holding a salad bowl"
+                  alt="Zestlyn, a smiling food scale holding a salad bowl"
                   className="w-32 h-36 object-contain shrink-0"
                 />
 
@@ -780,7 +780,7 @@ export default function App() {
 
               <div className="text-center mt-1">
                 <p className={`text-xs font-medium ${isOverGoal ? 'text-red-500' : 'text-gray-500'}`}>
-                  {isOverGoal ? 'Mochi looks a bit full!' : 'Mochi is proud of you!'}
+                  {isOverGoal ? 'Zestlyn looks a bit full!' : 'Zestlyn is proud of you!'}
                 </p>
                 <p className="text-[11px] text-gray-400 mt-0.5">
                   {Math.round(totalCalories)} of {goalCalories} kcal eaten
