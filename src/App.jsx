@@ -335,7 +335,7 @@ export default function App() {
 
     const payload = {
       email: user?.email,
-      fullName: user?.user_metadata?.full_name || 'Preslyn',
+      fullName: user?.user_metadata?.full_name || 'Zester',
       dob: profileForm.dob,
       gender: profileForm.gender,
       height: Number(profileForm.heightCm),
@@ -892,7 +892,7 @@ export default function App() {
                 🔥
               </div>
               <h2 className="text-xl font-black text-[#2D2745]">
-                {user?.user_metadata?.full_name || 'Preslyn'}
+                {user?.user_metadata?.full_name || 'Zester'}
               </h2>
               <p className="text-xs text-gray-500 mt-0.5">{user?.email}</p>
 
