@@ -458,17 +458,35 @@ export default function App() {
 
   const isOverGoal = totalCalories > goalCalories;
   const remainingCalories = Math.abs(goalCalories - totalCalories);
-  const percentage = Math.min(Math.round((totalCalories / goalCalories) * 100), 100);
   const proteinPercentage = Math.min(Math.round((totalProtein / (targetProtein || 1)) * 100), 100);
   const fiberPercentage = Math.min(Math.round((totalFiber / (targetFiber || 1)) * 100), 100);
 
   if (authLoading || !backendReady) {
     return (
       <div className="min-h-dvh bg-[#FFF6ED] text-[#2D2745] flex flex-col items-center justify-center px-6">
-        <div className="w-16 h-16 bg-[#FFE5D4] rounded-full flex items-center justify-center text-2xl animate-bounce mb-3">
-          🔥
+        <div className="relative w-44 h-44 flex items-center justify-center mb-3">
+          {/* Stationary base */}
+          <img
+            src="/Zestlyn_Image.png"
+            alt="Zestlyn - Balanced Nutrition Scale Companion"
+            className="w-40 h-40 object-contain"
+          />
+
+          {/* Swaying balance portion only */}
+          <img
+            src="/Zestlyn_Image.png"
+            alt=""
+            aria-hidden="true"
+            className="w-40 h-40 object-contain absolute inset-0 m-auto balance-only-clip animate-scale-sway pointer-events-none"
+          />
         </div>
-        <p className="text-sm font-bold text-gray-500">Waking up Mochi...</p>
+
+        <h1 className="text-2xl font-extrabold tracking-tight">Zestlyn</h1>
+        <p className="text-xs font-medium text-gray-500 mt-0.5 mb-4">
+          balancedDietor
+        </p>
+
+        <p className="text-sm font-bold text-gray-500">Waking up Zestlyn...</p>
 
         <div className="w-full max-w-xs h-2.5 bg-[#FFE5D4] rounded-full overflow-hidden mt-4">
           <div
@@ -734,52 +752,39 @@ export default function App() {
           <div className="mt-2.5 space-y-2.5">
             {/* Mochi Card + Protein & Fiber Progress Bars */}
             <div className="bg-white rounded-3xl px-4 py-3 shadow-sm">
-              <div className="flex items-center gap-3.5">
-                <div className="relative w-24 h-24 flex items-center justify-center shrink-0">
-                  <svg className="w-full h-full transform -rotate-90" viewBox="0 0 120 120">
-                    <circle cx="60" cy="60" r="50" stroke="#FFE5D4" strokeWidth="10" fill="transparent" />
-                    <circle
-                      cx="60"
-                      cy="60"
-                      r="50"
-                      stroke={isOverGoal ? '#EF4444' : '#FF8A65'}
-                      strokeWidth="10"
-                      fill="transparent"
-                      strokeDasharray="314.16"
-                      strokeDashoffset={314.16 - (314.16 * percentage) / 100}
-                      strokeLinecap="round"
-                      className="transition-all duration-700 ease-out"
+              <div className="flex items-center justify-center gap-3">
+                <img
+                  src="/zestlyn_bowl_mascot.png"
+                  alt="Mochi, a smiling food scale holding a salad bowl"
+                  className="w-32 h-36 object-contain shrink-0"
+                />
+
+                {/* Calorie heart */}
+                <div className="relative w-36 h-32 shrink-0">
+                  <svg viewBox="0 0 144 128" className="w-full h-full" aria-hidden="true">
+                    <path
+                      d="M72 122C50 104 6 76 6 40C6 19 22 6 41 6C55 6 67 14 72 27C77 14 89 6 103 6C122 6 138 19 138 40C138 76 94 104 72 122Z"
+                      fill={isOverGoal ? '#DC2626' : '#F4706C'}
+                      stroke="#3D2130"
+                      strokeWidth="4"
+                      strokeLinejoin="round"
+                      className="transition-colors duration-500"
                     />
                   </svg>
-
-                  <div
-                    className={`absolute w-14 h-14 ${
-                      isOverGoal ? 'bg-red-200' : 'bg-[#FFD1B3]'
-                    } rounded-full flex flex-col items-center justify-center shadow-inner transition-colors duration-500`}
-                  >
-                    <div className="flex gap-2 mb-1">
-                      <div className="w-1.5 h-1.5 bg-[#2D2745] rounded-full"></div>
-                      <div className="w-1.5 h-1.5 bg-[#2D2745] rounded-full"></div>
-                    </div>
-                    {isOverGoal ? (
-                      <div className="w-2.5 h-1.5 border-t-2 border-[#2D2745] rounded-full mt-0.5"></div>
-                    ) : (
-                      <div className="w-2.5 h-1.5 border-b-2 border-[#2D2745] rounded-full"></div>
-                    )}
+                  <div className="absolute inset-x-0 top-6 flex flex-col items-center text-white leading-none">
+                    <span className="text-3xl font-black">{Math.round(remainingCalories)}</span>
+                    <span className="text-xs font-bold mt-1">{isOverGoal ? 'kcal over' : 'kcal left'}</span>
                   </div>
                 </div>
+              </div>
 
-                <div className="min-w-0 flex-1">
-                  <h2 className="text-lg font-black leading-snug">
-                    {Math.round(totalCalories)} / {goalCalories}{' '}
-                    <span className="text-xs font-bold text-gray-400">kcal</span>
-                  </h2>
-                  <p className={`text-xs font-medium ${isOverGoal ? 'text-red-500' : 'text-gray-500'}`}>
-                    {isOverGoal
-                      ? `${Math.round(remainingCalories)} kcal over goal. Mochi looks a bit full!`
-                      : `${Math.round(remainingCalories)} left. Mochi is proud of you!`}
-                  </p>
-                </div>
+              <div className="text-center mt-1">
+                <p className={`text-xs font-medium ${isOverGoal ? 'text-red-500' : 'text-gray-500'}`}>
+                  {isOverGoal ? 'Mochi looks a bit full!' : 'Mochi is proud of you!'}
+                </p>
+                <p className="text-[11px] text-gray-400 mt-0.5">
+                  {Math.round(totalCalories)} of {goalCalories} kcal eaten
+                </p>
               </div>
 
               {/* Protein & Fiber Progress Bars */}

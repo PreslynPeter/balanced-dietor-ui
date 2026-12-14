@@ -1,1 +1,19 @@
 @import "tailwindcss";
+
+@keyframes scaleSway {
+  0%, 100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+.animate-scale-sway {
+  animation: scaleSway 2.2s ease-in-out infinite;
+  transform-origin: 50% 28%;
+}
+
+.balance-only-clip {
+  clip-path: inset(0% 0% 52% 0%);
+}
